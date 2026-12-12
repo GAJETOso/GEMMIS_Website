@@ -33,6 +33,9 @@ To run this project locally:
 2. Navigate to the directory: `cd GEMMIS_Website`
 3. Open `index.html` in any modern web browser.
 
+## 🌐 Live Site & Deployment
+The site is live at **[gemmis.org](https://gemmis.org)**. Every push to `main` deploys it to GitHub Pages via `.github/workflows/static.yml`. The domain is registered with Cloudflare, and its DNS points to GitHub Pages.
+
 ## ⚖️ License
 This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
 
