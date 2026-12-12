@@ -227,7 +227,7 @@
     const statusEl = document.getElementById('formStatus');
     const submitBtn = form.querySelector('.btn-submit');
     const submitLabel = submitBtn.textContent;
-    const CONTACT_EMAIL = 'info@gemmislimited.com';
+    const CONTACT_EMAIL = 'info@gemmis.org';
     // FormSubmit's AJAX endpoint mirrors the form's plain POST action
     const endpoint = form.action.replace('formsubmit.co/', 'formsubmit.co/ajax/');
 

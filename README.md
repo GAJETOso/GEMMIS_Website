@@ -28,13 +28,9 @@ The platform showcases 12 specialized service practices:
 - **Assets**: Custom AI-generated high-fidelity imagery
 
 ## ✉️ Contact Form
-The contact form posts to [FormSubmit](https://formsubmit.co), which forwards each enquiry to `info@gemmislimited.com`.
+The contact form posts to [FormSubmit](https://formsubmit.co), which forwards each enquiry to `info@gemmis.org`.
 The **first** submission sends an activation email to that inbox: click the link in it once, or no further enquiries will be delivered.
 To use a different provider, change the form's `action` in `index.html` (and the `endpoint` line in `script.js`).
-
-## 🚢 Deployment
-- Production: Vercel (https://gemmis-rho.vercel.app), serving the repository root.
-- GitHub Pages: `.github/workflows/static.yml` publishes only the site files on pushes to `main`.
 
 ## 🛠️ Getting Started
 To run this project locally:
@@ -43,7 +39,7 @@ To run this project locally:
 3. Serve the folder (e.g. `python3 -m http.server`) and open http://localhost:8000.
 
 ## 🌐 Live Site & Deployment
-The site is live at **[gemmis.org](https://gemmis.org)**. Every push to `main` deploys it to GitHub Pages via `.github/workflows/static.yml`. The domain is registered with Cloudflare, and its DNS points to GitHub Pages.
+The site is live at **[gemmis.org](https://gemmis.org)**. Every push to `main` deploys it to GitHub Pages via `.github/workflows/static.yml`, which publishes only the site files. The domain is registered with Cloudflare, and its DNS points to GitHub Pages.
 
 ## ⚖️ License
 This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.

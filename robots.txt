@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://gemmis-rho.vercel.app/sitemap.xml
+Sitemap: https://gemmis.org/sitemap.xml
