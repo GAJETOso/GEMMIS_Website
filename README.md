@@ -42,6 +42,9 @@ To run this project locally:
 2. Navigate to the directory: `cd GEMMIS_Website`
 3. Serve the folder (e.g. `python3 -m http.server`) and open http://localhost:8000.
 
+## 🌐 Live Site & Deployment
+The site is live at **[gemmis.org](https://gemmis.org)**. Every push to `main` deploys it to GitHub Pages via `.github/workflows/static.yml`. The domain is registered with Cloudflare, and its DNS points to GitHub Pages.
+
 ## ⚖️ License
 This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
 
