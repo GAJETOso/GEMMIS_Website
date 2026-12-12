@@ -1,12 +1,12 @@
 # GEMMIS LIMITED - Institutional Financial & Strategy Consultancy
 
-![GEMMIS LIMITED Hero](gemmis_hero_bg.png)
+![GEMMIS LIMITED Hero](assets/img/hero.jpg)
 
 ## 🏛️ About GEMMIS LIMITED
 GEMMIS LIMITED is a premier consultancy firm providing elite financial advisory, corporate finance, and strategic business solutions. We serve a diverse clientele ranging from global corporations to high-growth SMEs and startups, particularly focusing on the Nigerian and broader African markets.
 
 ## 💼 Core Service Divisions
-The platform showcases 12 specialized advisory pillars:
+The platform showcases 12 specialized service practices:
 1.  **Financial Advisory & Strategy**: Planning, modeling, and restructuring.
 2.  **Corporate Finance**: M&A, capital raising, and IPO readiness.
 3.  **Accounting & Reporting**: IFRS implementation and audit readiness.
@@ -27,11 +27,20 @@ The platform showcases 12 specialized advisory pillars:
 - **Aesthetics**: Glassmorphism, Responsive Grid, Smooth Animations
 - **Assets**: Custom AI-generated high-fidelity imagery
 
+## ✉️ Contact Form
+The contact form posts to [FormSubmit](https://formsubmit.co), which forwards each enquiry to `info@gemmislimited.com`.
+The **first** submission sends an activation email to that inbox: click the link in it once, or no further enquiries will be delivered.
+To use a different provider, change the form's `action` in `index.html` (and the `endpoint` line in `script.js`).
+
+## 🚢 Deployment
+- Production: Vercel (https://gemmis-rho.vercel.app), serving the repository root.
+- GitHub Pages: `.github/workflows/static.yml` publishes only the site files on pushes to `main`.
+
 ## 🛠️ Getting Started
 To run this project locally:
 1. Clone the repository: `git clone https://github.com/GAJETOso/GEMMIS_Website.git`
 2. Navigate to the directory: `cd GEMMIS_Website`
-3. Open `index.html` in any modern web browser.
+3. Serve the folder (e.g. `python3 -m http.server`) and open http://localhost:8000.
 
 ## ⚖️ License
 This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.

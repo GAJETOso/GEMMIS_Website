@@ -13,3 +13,6 @@ Thumbs.db
 # Temp files
 tmp/
 temp/
+
+# Local Pages build output
+_site/
