@@ -171,7 +171,7 @@ body.findme {
 
 #fm-socials { margin-top: -0.25rem; }
 
-/* Staff login link (person cards only) */
+/* Staff login link */
 .fm-staff {
     display: grid;
     gap: .2rem;

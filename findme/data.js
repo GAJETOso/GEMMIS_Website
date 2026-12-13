@@ -18,7 +18,7 @@ window.FINDME = {
         website: 'https://gemmis.org',
         // Where the QR code on the company card points
         qrTarget: 'https://gemmis.org',
-        // Staff login link shown on each person's card (#their-id)
+        // Staff login link shown on the company card and on each person's card
         staffPortal: 'https://internal.gemmis.org',
         // Each number offers Call, Text and WhatsApp unless you add  whatsapp: false  or  text: false
         phones: [

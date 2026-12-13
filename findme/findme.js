@@ -104,7 +104,7 @@
             <h2 class="fm-subtitle">Contact</h2>
             <dl class="fm-contact-list">${phoneRows}${emailRows}${webRow}${officeRow}${regRow}</dl>
             ${saveRow(id, isCompany ? '' : p.name)}
-            ${!isCompany && safeUrl(company.staffPortal) ? `
+            ${safeUrl(company.staffPortal) ? `
             <a class="fm-staff" href="${esc(company.staffPortal)}" rel="noopener">
                 <span class="fm-staff-label">GEMMIS staff</span>
                 <span class="fm-staff-text">Log in to find other staff details</span>
