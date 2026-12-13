@@ -26,6 +26,15 @@
     const people = (D.people || []).filter(p => p && p.name).map((p, i) => normalize({ id: 'person-' + (i + 1), ...p }));
     const co = normalize(company);
 
+    // ── Card links: findme.gemmis.org/<id> (the share/QR address) ──
+    const CARD_BASE = (safeUrl(company.cardBase) || 'https://findme.gemmis.org/').replace(/\/?$/, '/');
+    const onCardHost = location.hostname === new URL(CARD_BASE).hostname;
+    const pagePerson = document.body.dataset.person || '';   // set on the generated findme/p/<id>.html pages
+    const cardUrl = id => CARD_BASE + (id ? encodeURIComponent(id) : '');
+    // In-page links: real paths on findme.gemmis.org; #id elsewhere (gemmis.org/findme/, local preview)
+    const personHref = id => onCardHost ? '/' + encodeURIComponent(id) : '#' + encodeURIComponent(id);
+    const companyHref = onCardHost ? '/' : (pagePerson ? '../' : '#');
+
     // ── Icons (inline SVG, currentColor) ──
     const ICON = {
         phone: '<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/>',
@@ -110,7 +119,7 @@
                 <span class="fm-staff-text">Log in to find other staff details</span>
                 <span class="fm-staff-host">${esc(bareUrl(company.staffPortal))} →</span>
             </a>` : ''}
-            ${isCompany ? '' : `<p class="fm-back"><a href="#">← ${esc(company.shortName || company.name)} company card</a></p>`}
+            ${isCompany ? '' : `<p class="fm-back"><a href="${esc(companyHref)}">← ${esc(company.shortName || company.name)} company card</a></p>`}
         </section>`;
     }
 
@@ -159,24 +168,18 @@
                 <div class="fm-person-head">
                     <div class="fm-avatar" aria-hidden="true">${avatar(p)}</div>
                     <div>
-                        <h3 id="team-${esc(p.id)}-name"><a href="#${esc(p.id)}">${esc(p.name)}</a></h3>
+                        <h3 id="team-${esc(p.id)}-name"><a href="${esc(personHref(p.id))}">${esc(p.name)}</a></h3>
                         ${p.title ? `<p class="fm-role">${esc(p.title)}</p>` : ''}
                     </div>
                 </div>
                 <div class="fm-actions">${contactActions(p)}</div>
                 ${saveRow(p.id, p.name)}
-                <p class="fm-full-link"><a href="#${esc(p.id)}">View full card →</a></p>
+                <p class="fm-full-link"><a href="${esc(personHref(p.id))}">View full card →</a></p>
             </article>`).join('');
         $('team').hidden = false;
     }
 
-    // ── Which card is showing: #id → that person, otherwise the company ──
-    function cardUrl(id) {
-        const u = new URL(location.href);
-        u.search = '';
-        u.hash = id || '';
-        return u.href;
-    }
+    // ── Which card is showing: /<id> or #<id> → that person, otherwise the company ──
     let current = { person: null, qr: '' };
 
     function renderQr(url) {
@@ -193,8 +196,12 @@
     }
 
     function render() {
-        const id = decodeURIComponent(location.hash.slice(1));
-        const person = people.find(p => p.id === id) || null;
+        const hashId = decodeURIComponent(location.hash.slice(1));
+        const hashPerson = people.find(p => p.id === hashId);
+        const pathId = onCardHost ? decodeURIComponent(location.pathname.replace(/^\/|\/$/g, '')) : '';
+        const person = hashPerson || people.find(p => p.id === (pagePerson || pathId)) || null;
+        // Old #id links on findme.gemmis.org: tidy the address to /<id> (no reload)
+        if (hashPerson && onCardHost) history.replaceState(null, '', '/' + encodeURIComponent(hashPerson.id));
         current = {
             person,
             qr: person ? cardUrl(person.id) : (safeUrl(company.qrTarget) || safeUrl(company.website) || cardUrl(''))
