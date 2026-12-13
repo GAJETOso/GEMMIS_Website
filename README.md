@@ -41,6 +41,12 @@ To run this project locally:
 ## 🌐 Live Site & Deployment
 The site is live at **[gemmis.org](https://gemmis.org)**. Every push to `main` deploys it to GitHub Pages via `.github/workflows/static.yml`, which publishes only the site files. The domain is registered with Cloudflare, and its DNS points to GitHub Pages.
 
+## 📇 findme.gemmis.org
+A mobile contact card and directions page lives in `findme/` (also at gemmis.org/findme/).
+- Edit **`findme/data.js`** to set the address, phone, WhatsApp, opening hours, social links and team members. Empty fields are hidden.
+- Each team member gets their own card, link (`findme.gemmis.org/#their-id`) and "Save contact" button that downloads a vCard.
+- `findme.gemmis.org` is served by the Vercel project; `vercel.json` routes that hostname's home page to `findme/index.html`.
+
 ## ⚖️ License
 This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
 
