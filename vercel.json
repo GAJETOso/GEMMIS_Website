@@ -1,0 +1,10 @@
+{
+  "routes": [
+    {
+      "src": "/",
+      "has": [{ "type": "host", "value": "findme.gemmis.org" }],
+      "dest": "/findme/index.html"
+    },
+    { "handle": "filesystem" }
+  ]
+}
