@@ -24,7 +24,6 @@
         return { ...p, phones, emails, whatsappNumber: p.whatsapp || (phones.find(x => x.whatsapp) || {}).number || '' };
     }
     const people = (D.people || []).filter(p => p && p.name).map((p, i) => normalize({ id: 'person-' + (i + 1), ...p }));
-    const featured = people.find(p => p.id === D.featured) || null;
     const co = normalize(company);
 
     // ── Icons (inline SVG, currentColor) ──
@@ -69,10 +68,8 @@
         </div>`;
     const officeText = () => loc.address ? loc.address.replace(/\s*\n\s*/g, ', ') : (loc.region || '');
 
-    // ── Hero: featured person's full card, or the company card ──
-    const hero = $('fm-hero');
-    if (featured) {
-        const p = featured;
+    // ── Full card (company, or a person when the link is #their-id) ──
+    function fullCard(p, isCompany) {
         const phoneRows = p.phones.map((ph, i) => {
             const ways = ['call', ph.text && 'text', ph.whatsapp && 'WhatsApp'].filter(Boolean).join(', ');
             const label = ph.label || (p.phones.length > 1 ? `Phone ${i + 1}` : 'Phone');
@@ -84,34 +81,36 @@
             return `<div class="fm-row"><dt>${esc(label)} <span class="fm-ways">· ${esc(ways)}</span></dt>
                 <dd><a class="fm-value" href="tel:${esc(digits(ph.number))}">${esc(ph.number)}</a><span class="fm-mini">${links}</span></dd></div>`;
         }).join('');
-        const emailRows = p.emails.map(e =>
-            `<div class="fm-row"><dt>${esc(e.label || 'Email')}</dt><dd><a class="fm-value" href="mailto:${esc(e.address)}">${esc(e.address)}</a></dd></div>`).join('');
-        const webRow = safeUrl(company.website)
-            ? `<div class="fm-row"><dt>Website</dt><dd><a class="fm-value" href="${esc(company.website)}" target="_blank" rel="noopener">${esc(bareUrl(company.website))}</a></dd></div>` : '';
-        const officeRow = officeText()
-            ? `<div class="fm-row"><dt>Office</dt><dd><a class="fm-value" href="#location">${esc(officeText())}</a></dd></div>` : '';
+        const row = (label, value, href, ext) => value
+            ? `<div class="fm-row"><dt>${esc(label)}</dt><dd>${href ? `<a class="fm-value" href="${esc(href)}"${ext ? ' target="_blank" rel="noopener"' : ''}>${esc(value)}</a>` : `<span class="fm-value">${esc(value)}</span>`}</dd></div>` : '';
+        const emailRows = p.emails.map(e => row(e.label || 'Email', e.address, 'mailto:' + e.address)).join('');
+        const webRow = safeUrl(company.website) ? row('Website', bareUrl(company.website), company.website, true) : '';
+        const officeRow = row('Office', officeText(), '#location');
+        const regRow = isCompany ? row('Company registration', company.registration) : '';
+        const id = isCompany ? 'company' : p.id;
 
-        hero.innerHTML = `
-        <section class="fm-card fm-featured" id="card-${esc(p.id)}" aria-labelledby="fm-featured-name">
-            <p class="fm-brand">${esc(company.name || '')}</p>
-            <div class="fm-avatar fm-avatar-lg" aria-hidden="true">${avatar(p)}</div>
-            <h1 id="fm-featured-name" class="fm-person-name">${esc(p.name)}</h1>
-            ${p.title ? `<p class="fm-role">${esc(p.title)}</p>` : ''}
-            ${p.motto ? `<p class="fm-motto">${esc(p.motto)}</p>` : ''}
-            <div class="fm-actions">${contactActions(p, { website: true })}</div>
+        return `
+        <section class="fm-card fm-featured" id="card-${esc(id)}" aria-labelledby="fm-hero-name">
+            ${isCompany
+                ? `<div class="fm-logo" aria-hidden="true">G</div>
+                   <h1 id="fm-hero-name" class="fm-name">${esc(company.name || 'GEMMIS LIMITED')}</h1>
+                   ${company.tagline ? `<p class="fm-tagline">${esc(company.tagline)}</p>` : ''}`
+                : `<p class="fm-brand">${esc(company.name || '')}</p>
+                   <div class="fm-avatar fm-avatar-lg" aria-hidden="true">${avatar(p)}</div>
+                   <h1 id="fm-hero-name" class="fm-person-name">${esc(p.name)}</h1>
+                   ${p.title ? `<p class="fm-role">${esc(p.title)}</p>` : ''}
+                   ${p.motto ? `<p class="fm-motto">${esc(p.motto)}</p>` : ''}`}
+            <div class="fm-actions">${contactActions(p, { website: true, linkedin: !isCompany })}</div>
             <h2 class="fm-subtitle">Contact</h2>
-            <dl class="fm-contact-list">${phoneRows}${emailRows}${webRow}${officeRow}</dl>
-            ${saveRow(p.id)}
-        </section>`;
-        document.title = `${p.name} — ${company.name || 'GEMMIS LIMITED'}`;
-    } else {
-        hero.innerHTML = `
-        <section class="fm-card fm-company" aria-labelledby="fm-company-name">
-            <div class="fm-logo" aria-hidden="true">G</div>
-            <h1 id="fm-company-name" class="fm-name">${esc(company.name || 'GEMMIS LIMITED')}</h1>
-            <p class="fm-tagline">${esc(company.tagline || '')}</p>
-            <div class="fm-actions">${contactActions(co, { website: true, linkedin: false })}</div>
-            ${saveRow('company')}
+            <dl class="fm-contact-list">${phoneRows}${emailRows}${webRow}${officeRow}${regRow}</dl>
+            ${saveRow(id, isCompany ? '' : p.name)}
+            ${!isCompany && safeUrl(company.staffPortal) ? `
+            <a class="fm-staff" href="${esc(company.staffPortal)}" rel="noopener">
+                <span class="fm-staff-label">GEMMIS staff</span>
+                <span class="fm-staff-text">Log in to find other staff details</span>
+                <span class="fm-staff-host">${esc(bareUrl(company.staffPortal))} →</span>
+            </a>` : ''}
+            ${isCompany ? '' : `<p class="fm-back"><a href="#">← ${esc(company.shortName || company.name)} company card</a></p>`}
         </section>`;
     }
 
@@ -156,31 +155,32 @@
     // ── Team ──
     if (people.length) {
         $('fm-people').innerHTML = people.map(p => `
-            <article class="fm-card fm-person" id="${esc(p.id)}" aria-labelledby="${esc(p.id)}-name">
+            <article class="fm-card fm-person" id="team-${esc(p.id)}" aria-labelledby="team-${esc(p.id)}-name">
                 <div class="fm-person-head">
                     <div class="fm-avatar" aria-hidden="true">${avatar(p)}</div>
                     <div>
-                        <h3 id="${esc(p.id)}-name">${esc(p.name)}</h3>
+                        <h3 id="team-${esc(p.id)}-name"><a href="#${esc(p.id)}">${esc(p.name)}</a></h3>
                         ${p.title ? `<p class="fm-role">${esc(p.title)}</p>` : ''}
                     </div>
                 </div>
                 <div class="fm-actions">${contactActions(p)}</div>
                 ${saveRow(p.id, p.name)}
+                <p class="fm-full-link"><a href="#${esc(p.id)}">View full card →</a></p>
             </article>`).join('');
         $('team').hidden = false;
     }
 
-    // ── Share this card: QR code + copy details ──
-    const shareTarget = featured ? featured.id : '';
+    // ── Which card is showing: #id → that person, otherwise the company ──
     function cardUrl(id) {
         const u = new URL(location.href);
         u.search = '';
         u.hash = id || '';
         return u.href;
     }
-    function renderQr() {
-        if (typeof window.qrcode !== 'function') return;
-        const url = cardUrl(shareTarget);
+    let current = { person: null, qr: '' };
+
+    function renderQr(url) {
+        if (typeof window.qrcode !== 'function' || !url) return;
         const qr = window.qrcode(0, 'M');
         qr.addData(url);
         qr.make();
@@ -191,46 +191,39 @@
             <rect width="100%" height="100%" fill="#F5F0E8"/><path d="${path}" fill="#07090F"/></svg>`;
         $('fm-qr-url').textContent = bareUrl(url);
     }
-    renderQr();
+
+    function render() {
+        const id = decodeURIComponent(location.hash.slice(1));
+        const person = people.find(p => p.id === id) || null;
+        current = {
+            person,
+            qr: person ? cardUrl(person.id) : (safeUrl(company.qrTarget) || safeUrl(company.website) || cardUrl(''))
+        };
+        $('fm-hero').innerHTML = person ? fullCard(person, false) : fullCard(co, true);
+        document.title = person
+            ? `${person.name} — ${company.name || 'GEMMIS LIMITED'}`
+            : `${company.name || 'GEMMIS LIMITED'} — Contact & Directions`;
+        renderQr(current.qr);
+        if (person) window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    window.addEventListener('hashchange', render);
+    render();
 
     function detailsText() {
-        const lines = [];
-        if (featured) {
-            lines.push(featured.name, featured.title || '');
-            featured.phones.forEach(ph => lines.push(`${ph.label || 'Phone'}: ${ph.number}`));
-            featured.emails.forEach(e => lines.push(`${e.label || 'Email'}: ${e.address}`));
-        } else {
-            lines.push(company.name || '');
-            co.phones.forEach(ph => lines.push(`Phone: ${ph.number}`));
-            co.emails.forEach(e => lines.push(`${e.label || 'Email'}: ${e.address}`));
-        }
+        const p = current.person || co;
+        const lines = current.person ? [p.name, p.title || ''] : [company.name || '', company.tagline || ''];
+        p.phones.forEach(ph => lines.push(`${ph.label || 'Phone'}: ${ph.number}`));
+        p.emails.forEach(e => lines.push(`${e.label || 'Email'}: ${e.address}`));
         if (company.website) lines.push(`Website: ${bareUrl(company.website)}`);
         if (officeText()) lines.push(`Office: ${officeText()}`);
-        lines.push(`Card: ${cardUrl(shareTarget)}`);
+        if (!current.person && company.registration) lines.push(company.registration);
+        if (current.person) lines.push(`Card: ${current.qr}`);
         return lines.filter(Boolean).join('\n');
     }
 
     // ── Footer ──
     $('fm-legal').textContent = [company.shortName || company.name, company.registration, loc.region].filter(Boolean).join(' · ');
-
-    // ── #id links ──
-    function focusTarget() {
-        document.querySelectorAll('.is-target').forEach(el => el.classList.remove('is-target'));
-        const id = decodeURIComponent(location.hash.slice(1));
-        if (!id) return;
-        // The featured person's link opens their full card at the top
-        const el = (featured && id === featured.id) ? $('card-' + id) : document.getElementById(id);
-        if (el && (el.classList.contains('fm-person') || el.classList.contains('fm-featured'))) {
-            el.classList.add('is-target');
-            if (el.classList.contains('fm-featured')) window.scrollTo(0, 0);
-            else el.scrollIntoView({ block: 'start' });
-        }
-    }
-    window.addEventListener('hashchange', focusTarget);
-    // Run after layout, and again once the page has loaded: the browser's own
-    // jump to #id (the team card) would otherwise override the featured card.
-    requestAnimationFrame(focusTarget);
-    window.addEventListener('load', () => setTimeout(focusTarget, 0));
 
     // ── vCard ("Save contact") ──
     const vEsc = s => String(s || '').replace(/\\/g, '\\\\').replace(/\n/g, '\\n').replace(/([,;])/g, '\\$1');
@@ -282,6 +275,13 @@
             toast('Contact card downloaded — open it to add to your contacts');
             return;
         }
+        // In-page jump to "Find Us" without changing the #card in the address
+        const jump = e.target.closest('a[href="#location"]');
+        if (jump) {
+            e.preventDefault();
+            $('location').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+            return;
+        }
         if (e.target.closest('#fm-copy')) {
             copy(detailsText(), 'Details copied');
             return;
@@ -289,7 +289,7 @@
         const share = e.target.closest('[data-share]');
         if (share) {
             const id = share.dataset.share;
-            const url = cardUrl(id);
+            const url = id ? cardUrl(id) : current.qr;
             const person = people.find(p => p.id === id);
             const title = person ? `${person.name} — ${company.name}` : company.name;
             if (navigator.share) {
