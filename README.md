@@ -45,6 +45,8 @@ The site is live at **[gemmis.org](https://gemmis.org)**. Every push to `main` d
 A mobile contact card and directions page lives in `findme/` (also at gemmis.org/findme/).
 - Edit **`findme/data.js`** to set the address, phone, WhatsApp, opening hours, social links and team members. Empty fields are hidden.
 - Each team member gets their own card, link (`findme.gemmis.org/#their-id`) and "Save contact" button that downloads a vCard.
+- `featured` names the person whose full card the page opens on (currently Ayotunde Oso); set it to `''` to open on the company card.
+- The "Share this card" QR code is generated in the browser with the MIT-licensed [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator) (`findme/vendor/qrcode.js`).
 - `findme.gemmis.org` is served by the Vercel project; `vercel.json` routes that hostname's home page to `findme/index.html`.
 
 ## ⚖️ License

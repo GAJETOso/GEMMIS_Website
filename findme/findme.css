@@ -1,5 +1,7 @@
 /* findme.gemmis.org: contact card + directions. Builds on /style.css tokens. */
 
+[hidden] { display: none !important; }
+
 body.findme {
   min-height: 100vh;
   background:
@@ -121,3 +123,50 @@ body.findme {
 @media (max-width: 380px) {
   .fm-actions { grid-template-columns: 1fr 1fr; }
 }
+
+/* ── Featured person card ── */
+.fm-featured { text-align: center; padding-top: 2rem; }
+.fm-brand {
+  font-family: var(--display); font-weight: 700; font-size: 0.8rem; letter-spacing: 0.3em;
+  color: var(--gold); margin-bottom: 1.6rem;
+}
+.fm-avatar-lg { width: 96px; height: 96px; margin: 0 auto 1.1rem; font-size: 2.2rem; }
+.fm-person-name {
+  font-family: var(--serif); font-weight: 400; font-size: clamp(2.1rem, 9vw, 2.6rem); line-height: 1.1;
+  margin-bottom: 0.4rem;
+}
+.fm-featured .fm-role { margin-bottom: 0.8rem; }
+.fm-motto { font-family: var(--serif); font-style: italic; font-size: 1.2rem; color: var(--gold-light); margin-bottom: 1.6rem; }
+.fm-featured.is-target { border-color: var(--gold); }
+
+.fm-subtitle {
+  font-size: 0.72rem; font-weight: 500; letter-spacing: 0.3em; text-transform: uppercase;
+  color: var(--gold); text-align: left; margin: 1.8rem 0 0.6rem;
+}
+.fm-contact-list { text-align: left; border-top: 1px solid var(--line); }
+.fm-row { padding: 0.85rem 0; border-bottom: 1px solid var(--line); }
+.fm-row dt { font-size: 0.78rem; color: var(--white-dim); margin-bottom: 0.2rem; }
+.fm-ways { color: var(--white-faint); }
+.fm-row dd { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.3rem 1rem; }
+.fm-value { color: var(--white); font-weight: 500; font-size: 1.02rem; text-decoration: none; word-break: break-word; }
+.fm-value:hover { color: var(--gold); }
+.fm-mini { display: inline-flex; gap: 0.9rem; }
+.fm-mini a { font-size: 0.75rem; letter-spacing: 0.06em; color: var(--gold); text-decoration: none; }
+.fm-mini a:hover { text-decoration: underline; }
+
+/* ── What we do ── */
+.fm-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.fm-chips li {
+  padding: 0.4rem 0.8rem; border: 1px solid rgba(201,168,76,0.25); border-radius: 999px;
+  font-size: 0.82rem; color: var(--white);
+}
+
+/* ── Share ── */
+.fm-share-card { text-align: center; }
+.fm-share-intro { font-size: 0.92rem; margin-bottom: 1.2rem; }
+.fm-qr { width: min(220px, 70%); margin: 0 auto; border-radius: 12px; overflow: hidden; }
+.fm-qr svg { width: 100%; height: auto; display: block; }
+.fm-qr-url { font-size: 0.8rem; color: var(--white-faint); margin: 0.7rem 0 1.2rem; word-break: break-all; }
+.fm-copy { border-radius: 10px; cursor: pointer; }
+
+#fm-socials { margin-top: -0.25rem; }
