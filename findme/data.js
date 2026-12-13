@@ -11,7 +11,7 @@ window.FINDME = {
         name: 'GEMMIS LIMITED',
         tagline: 'Financial & Business Advisory',
         email: 'info@gemmis.org',
-        phone: '',
+        phone: '+234 708 869 6380',
         whatsapp: '',
         website: 'https://gemmis.org',
         linkedin: '',
@@ -26,9 +26,9 @@ window.FINDME = {
         lat: '',
         lng: '',
         // Shown under the address when no street address is set yet
-        region: 'Nigeria | Africa',
+        region: 'Lagos, Nigeria',
         hours: [
-            // e.g. { days: 'Monday – Friday', time: '9:00 am – 5:00 pm' }
+            { days: 'Opening hours', time: '8:00 am – 4:00 pm' }
         ],
         notes: '' // e.g. 'Visitors by appointment. Parking available on site.'
     },
