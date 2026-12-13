@@ -313,7 +313,10 @@
             });
             const body = await res.json().catch(() => ({}));
             if (!res.ok || String(body.success) !== 'true') {
-                throw new Error(body.message || `Request failed (${res.status})`);
+                // The form service answered but refused the message (e.g. form not yet activated)
+                const rejected = new Error(body.message || `The form service returned an error (HTTP ${res.status}).`);
+                rejected.serverReason = true;
+                throw rejected;
             }
             form.reset();
             fields.forEach(f => f.removeAttribute('aria-invalid'));
@@ -324,8 +327,16 @@
             const bodyText = encodeURIComponent(
                 `${data.message}\n\n— ${data.first_name} ${data.last_name}${data.company ? ', ' + data.company : ''}\n${data.email}`
             );
+            let reason;
+            if (err.serverReason) {
+                reason = `The form service said: “${escapeHtml(err.message)}” Please try again later, `;
+            } else if (err.name === 'AbortError') {
+                reason = 'The request timed out. Please check your connection and try again, ';
+            } else {
+                reason = 'We could not reach the form service. Please check your connection and try again, ';
+            }
             setStatus('error',
-                `<strong>Sorry — your message could not be sent.</strong> Please check your connection and try again, ` +
+                `<strong>Sorry — your message could not be sent.</strong> ${reason}` +
                 `or email us directly at <a href="mailto:${CONTACT_EMAIL}?subject=${subject}&body=${bodyText}">${CONTACT_EMAIL}</a>. ` +
                 `Your details have been kept in the form.`);
             console.error('Contact form submission failed:', err);
