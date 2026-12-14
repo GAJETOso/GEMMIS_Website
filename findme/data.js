@@ -63,7 +63,7 @@ window.FINDME = {
         city: 'Lagos',
         country: 'Nigeria',
         hours: [
-            { days: 'Opening hours', time: '8:00 am – 4:00 pm' }
+            { days: 'Monday – Friday', time: '8:00 am – 4:00 pm' }
         ],
         notes: '' // e.g. 'Visitors by appointment. Parking available on site.'
     },

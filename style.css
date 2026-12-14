@@ -433,6 +433,7 @@ body.menu-open { overflow: hidden; }
   border: 1px solid var(--glass-border); font-size: 1.1rem;
 }
 .cd-text { display: flex; flex-direction: column; }
+.cd-text .cd-note { display: block; font-size: 0.8rem; color: var(--white-faint); margin-top: 0.15rem; }
 .cd-label { font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); }
 .cd-text a { text-decoration: none; transition: color 0.3s; }
 .cd-text a:hover { color: var(--gold); text-decoration: underline; }
