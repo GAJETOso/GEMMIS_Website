@@ -65,6 +65,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
     <script>document.documentElement.classList.add('js');</script>
+    <script>(function(){var m=document.cookie.match(/(?:^|; )theme=(light|dark)(?:;|$)/);if(m)document.documentElement.dataset.theme=m[1];})();</script>
 </head>
 <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -80,10 +81,13 @@
                 <li><a href="#sectors">Sectors</a></li>
                 <li><a href="#contact">Contact</a></li>
             </ul>
-            <a href="#contact" class="nav-cta">Get in Touch</a>
-            <button class="hamburger" id="ham" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileNav">
-                <span></span><span></span><span></span>
-            </button>
+            <div class="nav-actions">
+                <button type="button" class="theme-toggle" aria-label="Switch colour mode"></button>
+                <a href="#contact" class="nav-cta">Get in Touch</a>
+                <button class="hamburger" id="ham" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileNav">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
         </nav>
 
         <div class="mobile-nav" id="mobileNav" hidden>
@@ -539,6 +543,7 @@
 
     <a href="#hero" id="btt" aria-label="Back to top">↑</a>
 
+    <script src="theme.js" defer></script>
     <script src="script.js" defer></script>
     <script src="https://komvia-ai-os.vercel.app/js/embed.js" data-project="gemmis" defer></script>
 </body>

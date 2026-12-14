@@ -15,13 +15,18 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
+    <script>(function(){var m=document.cookie.match(/(?:^|; )theme=(light|dark)(?:;|$)/);if(m)document.documentElement.dataset.theme=m[1];})();</script>
+    <script src="theme.js" defer></script>
 </head>
 <body>
     <a class="skip-link" href="#main">Skip to content</a>
     <header>
         <nav id="nav" class="scrolled" aria-label="Primary">
             <a href="index.html" class="nav-logo"><img src="assets/img/logo-mark.png" alt="" width="30" height="30">GEMMIS <span>LIMITED</span></a>
-            <a href="index.html#contact" class="nav-cta" style="display:inline-block">Get in Touch</a>
+            <div class="nav-actions">
+                <button type="button" class="theme-toggle" aria-label="Switch colour mode"></button>
+                <a href="index.html#contact" class="nav-cta" style="display:inline-block">Get in Touch</a>
+            </div>
         </nav>
     </header>
     <main id="main" class="legal">

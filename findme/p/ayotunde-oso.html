@@ -24,9 +24,11 @@
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/style.css">
     <link rel="stylesheet" href="/findme/findme.css">
+    <script>(function(){var m=document.cookie.match(/(?:^|; )theme=(light|dark)(?:;|$)/);if(m)document.documentElement.dataset.theme=m[1];})();</script>
 </head>
 <body class="findme" data-person="ayotunde-oso">
     <a class="skip-link" href="#main">Skip to content</a>
+    <button type="button" class="theme-toggle fm-theme-toggle" aria-label="Switch colour mode"></button>
 
     <main id="main" class="fm-wrap">
         <!-- Company card, or a person's card at /<id>; built from data.js -->
@@ -75,5 +77,6 @@
     <script src="/findme/vendor/qrcode.js"></script>
     <script src="/findme/data.js"></script>
     <script src="/findme/findme.js"></script>
+    <script src="/theme.js"></script>
 </body>
 </html>
