@@ -44,10 +44,12 @@ The site is live at **[gemmis.org](https://gemmis.org)**. Every push to `main` d
 ## 📇 findme.gemmis.org
 A mobile contact card and directions page lives in `findme/` (also at gemmis.org/findme/).
 - Edit **`findme/data.js`** to set the address, phone, WhatsApp, opening hours, social links and team members. Empty fields are hidden.
-- Each team member gets their own card, link (`findme.gemmis.org/#their-id`) and "Save contact" button that downloads a vCard.
+- `findme.gemmis.org` opens on the company card; its QR code points to gemmis.org.
+- Each team member gets their own card at **`findme.gemmis.org/<id>`** (e.g. `findme.gemmis.org/ayotunde-oso`), with its own link preview, QR code and "Save contact" button that downloads a vCard. Old `#<id>` links still work.
+- **After adding, removing or renaming a person (or editing `findme/index.html`), run `node findme/build.js`** and commit `findme/p/`. It writes the page behind each `/<id>` link. A pull-request check (`node findme/build.js --check`) fails if you forget.
 - `featured` names the person whose full card the page opens on (currently Ayotunde Oso); set it to `''` to open on the company card.
 - The "Share this card" QR code is generated in the browser with the MIT-licensed [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator) (`findme/vendor/qrcode.js`).
-- `findme.gemmis.org` is served by the Vercel project; `vercel.json` routes that hostname's home page to `findme/index.html`.
+- `findme.gemmis.org` is served by the Vercel project; `vercel.json` routes that hostname's home page to `findme/index.html` and `/<id>` to `findme/p/<id>.html`.
 
 ## ⚖️ License
 This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.

@@ -5,7 +5,11 @@
  * Phone numbers: international format, e.g. "+234 801 234 5678".
  *
  *   https://findme.gemmis.org/            opens on the company's full card; its QR code points to `qrTarget`
- *   https://findme.gemmis.org/#<id>       opens on that person's full card; its QR code points to that link
+ *   https://findme.gemmis.org/<id>        opens on that person's full card; its QR code points to that link
+ *                                         (old #<id> links still work and are tidied to /<id>)
+ *
+ * After adding, removing or renaming a person, run:   node findme/build.js
+ * It writes findme/p/<id>.html, the page behind each /<id> link (with that person's link preview).
  *
  * Every person also appears under "Our Team", in the order listed below.
  */
@@ -16,6 +20,8 @@ window.FINDME = {
         tagline: 'Financial & Business Advisory',
         registration: 'RC 1923117',
         website: 'https://gemmis.org',
+        // Address that personal card links are built on: <cardBase><id>
+        cardBase: 'https://findme.gemmis.org/',
         // Where the QR code on the company card points
         qrTarget: 'https://gemmis.org',
         // Staff login link shown on the company card and on each person's card

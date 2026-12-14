@@ -5,6 +5,11 @@
       "has": [{ "type": "host", "value": "findme.gemmis.org" }],
       "dest": "/findme/index.html"
     },
-    { "handle": "filesystem" }
+    { "handle": "filesystem" },
+    {
+      "src": "/([a-z0-9-]+)/?",
+      "has": [{ "type": "host", "value": "findme.gemmis.org" }],
+      "dest": "/findme/p/$1.html"
+    }
   ]
 }

@@ -26,6 +26,15 @@
     const people = (D.people || []).filter(p => p && p.name).map((p, i) => normalize({ id: 'person-' + (i + 1), ...p }));
     const co = normalize(company);
 
+    // ── Card links: findme.gemmis.org/<id> (the share/QR address) ──
+    const CARD_BASE = (safeUrl(company.cardBase) || 'https://findme.gemmis.org/').replace(/\/?$/, '/');
+    const onCardHost = location.hostname === new URL(CARD_BASE).hostname;
+    const pagePerson = document.body.dataset.person || '';   // set on the generated findme/p/<id>.html pages
+    const cardUrl = id => CARD_BASE + (id ? encodeURIComponent(id) : '');
+    // In-page links: real paths on findme.gemmis.org; #id elsewhere (gemmis.org/findme/, local preview)
+    const personHref = id => onCardHost ? '/' + encodeURIComponent(id) : '#' + encodeURIComponent(id);
+    const companyHref = onCardHost ? '/' : (pagePerson ? '../' : '#');
+
     // ── Icons (inline SVG, currentColor) ──
     const ICON = {
         phone: '<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/>',
@@ -92,7 +101,7 @@
         return `
         <section class="fm-card fm-featured" id="card-${esc(id)}" aria-labelledby="fm-hero-name">
             ${isCompany
-                ? `<div class="fm-logo" aria-hidden="true">G</div>
+                ? `<img class="fm-logo" src="/findme/logo-mark.png" alt="" width="84" height="84">
                    <h1 id="fm-hero-name" class="fm-name">${esc(company.name || 'GEMMIS LIMITED')}</h1>
                    ${company.tagline ? `<p class="fm-tagline">${esc(company.tagline)}</p>` : ''}`
                 : `<p class="fm-brand">${esc(company.name || '')}</p>
@@ -110,7 +119,7 @@
                 <span class="fm-staff-text">Log in to find other staff details</span>
                 <span class="fm-staff-host">${esc(bareUrl(company.staffPortal))} →</span>
             </a>` : ''}
-            ${isCompany ? '' : `<p class="fm-back"><a href="#">← ${esc(company.shortName || company.name)} company card</a></p>`}
+            ${isCompany ? '' : `<p class="fm-back"><a href="${esc(companyHref)}">← ${esc(company.shortName || company.name)} company card</a></p>`}
         </section>`;
     }
 
@@ -159,51 +168,73 @@
                 <div class="fm-person-head">
                     <div class="fm-avatar" aria-hidden="true">${avatar(p)}</div>
                     <div>
-                        <h3 id="team-${esc(p.id)}-name"><a href="#${esc(p.id)}">${esc(p.name)}</a></h3>
+                        <h3 id="team-${esc(p.id)}-name"><a href="${esc(personHref(p.id))}">${esc(p.name)}</a></h3>
                         ${p.title ? `<p class="fm-role">${esc(p.title)}</p>` : ''}
                     </div>
                 </div>
                 <div class="fm-actions">${contactActions(p)}</div>
                 ${saveRow(p.id, p.name)}
-                <p class="fm-full-link"><a href="#${esc(p.id)}">View full card →</a></p>
+                <p class="fm-full-link"><a href="${esc(personHref(p.id))}">View full card →</a></p>
             </article>`).join('');
         $('team').hidden = false;
     }
 
-    // ── Which card is showing: #id → that person, otherwise the company ──
-    function cardUrl(id) {
-        const u = new URL(location.href);
-        u.search = '';
-        u.hash = id || '';
-        return u.href;
-    }
+    // ── Which card is showing: /<id> or #<id> → that person, otherwise the company ──
     let current = { person: null, qr: '' };
 
-    function renderQr(url) {
-        if (typeof window.qrcode !== 'function' || !url) return;
-        const qr = window.qrcode(0, 'M');
+    // QR with the GEMMIS mark in the middle. Level H (30% error correction) keeps it scannable;
+    // the mark covers about 5% of the code.
+    const QR_LOGO = '/findme/logo-mark.png';
+    function qrSvg(url) {
+        const qr = window.qrcode(0, 'H');
         qr.addData(url);
         qr.make();
         const n = qr.getModuleCount(), m = 4; // 4-module quiet zone
+        let k = Math.round(n * 0.22);
+        if ((n - k) % 2) k++;                 // keep the mark centred on the module grid
+        const lo = (n - k) / 2 - 1, hi = lo + k + 1; // cleared area: mark + 1-module margin
         let path = '';
-        for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (qr.isDark(r, c)) path += `M${c + m} ${r + m}h1v1h-1z`;
-        $('fm-qr').innerHTML = `<svg viewBox="0 0 ${n + 2 * m} ${n + 2 * m}" role="img" aria-label="QR code linking to ${esc(url)}" shape-rendering="crispEdges">
-            <rect width="100%" height="100%" fill="#F5F0E8"/><path d="${path}" fill="#07090F"/></svg>`;
-        $('fm-qr-url').textContent = bareUrl(url);
+        for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) {
+            if (r >= lo && r <= hi && c >= lo && c <= hi) continue;
+            if (qr.isDark(r, c)) path += `M${c + m} ${r + m}h1v1h-1z`;
+        }
+        const x = lo + 1 + m;
+        return `<svg viewBox="0 0 ${n + 2 * m} ${n + 2 * m}" role="img" aria-label="QR code linking to ${esc(url)}" shape-rendering="crispEdges">
+            <rect width="100%" height="100%" fill="#F5F0E8"/><path d="${path}" fill="#07090F"/>
+            <image href="${QR_LOGO}" x="${x}" y="${x}" width="${k}" height="${k}" clip-path="inset(0 round ${k * 0.18}px)" preserveAspectRatio="xMidYMid slice"/></svg>`;
+    }
+    // codes: [{ label, url }] — one on the company card; the person's card + gemmis.org on a person's card
+    function renderQrs(codes) {
+        if (typeof window.qrcode !== 'function') return;
+        const list = codes.filter(c => c.url);
+        $('fm-qrs').classList.toggle('fm-qrs-two', list.length > 1);
+        $('fm-qrs').innerHTML = list.map(c => `
+            <figure class="fm-qr-item">
+                ${list.length > 1 ? `<figcaption class="fm-qr-label">${esc(c.label)}</figcaption>` : ''}
+                <div class="fm-qr">${qrSvg(c.url)}</div>
+                <p class="fm-qr-url">${esc(bareUrl(c.url))}</p>
+            </figure>`).join('');
     }
 
+    const companyQr = safeUrl(company.qrTarget) || safeUrl(company.website) || cardUrl('');
     function render() {
-        const id = decodeURIComponent(location.hash.slice(1));
-        const person = people.find(p => p.id === id) || null;
+        const hashId = decodeURIComponent(location.hash.slice(1));
+        const hashPerson = people.find(p => p.id === hashId);
+        const pathId = onCardHost ? decodeURIComponent(location.pathname.replace(/^\/|\/$/g, '')) : '';
+        const person = hashPerson || people.find(p => p.id === (pagePerson || pathId)) || null;
+        // Old #id links on findme.gemmis.org: tidy the address to /<id> (no reload)
+        if (hashPerson && onCardHost) history.replaceState(null, '', '/' + encodeURIComponent(hashPerson.id));
         current = {
             person,
-            qr: person ? cardUrl(person.id) : (safeUrl(company.qrTarget) || safeUrl(company.website) || cardUrl(''))
+            qr: person ? cardUrl(person.id) : companyQr
         };
         $('fm-hero').innerHTML = person ? fullCard(person, false) : fullCard(co, true);
         document.title = person
             ? `${person.name} — ${company.name || 'GEMMIS LIMITED'}`
             : `${company.name || 'GEMMIS LIMITED'} — Contact & Directions`;
-        renderQr(current.qr);
+        renderQrs(person
+            ? [{ label: 'This card', url: current.qr }, { label: 'Our website', url: companyQr }]
+            : [{ label: company.name, url: companyQr }]);
         if (person) window.scrollTo({ top: 0, behavior: 'instant' });
     }
     if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
