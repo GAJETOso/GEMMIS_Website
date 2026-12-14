@@ -182,15 +182,26 @@
     // ── Which card is showing: /<id> or #<id> → that person, otherwise the company ──
     let current = { person: null, qr: '' };
 
+    // QR with the GEMMIS mark in the middle. Level H (30% error correction) keeps it scannable;
+    // the mark covers about 5% of the code.
+    const QR_LOGO = '/findme/logo-mark.png';
     function qrSvg(url) {
-        const qr = window.qrcode(0, 'M');
+        const qr = window.qrcode(0, 'H');
         qr.addData(url);
         qr.make();
         const n = qr.getModuleCount(), m = 4; // 4-module quiet zone
+        let k = Math.round(n * 0.22);
+        if ((n - k) % 2) k++;                 // keep the mark centred on the module grid
+        const lo = (n - k) / 2 - 1, hi = lo + k + 1; // cleared area: mark + 1-module margin
         let path = '';
-        for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (qr.isDark(r, c)) path += `M${c + m} ${r + m}h1v1h-1z`;
+        for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) {
+            if (r >= lo && r <= hi && c >= lo && c <= hi) continue;
+            if (qr.isDark(r, c)) path += `M${c + m} ${r + m}h1v1h-1z`;
+        }
+        const x = lo + 1 + m;
         return `<svg viewBox="0 0 ${n + 2 * m} ${n + 2 * m}" role="img" aria-label="QR code linking to ${esc(url)}" shape-rendering="crispEdges">
-            <rect width="100%" height="100%" fill="#F5F0E8"/><path d="${path}" fill="#07090F"/></svg>`;
+            <rect width="100%" height="100%" fill="#F5F0E8"/><path d="${path}" fill="#07090F"/>
+            <image href="${QR_LOGO}" x="${x}" y="${x}" width="${k}" height="${k}" clip-path="inset(0 round ${k * 0.18}px)" preserveAspectRatio="xMidYMid slice"/></svg>`;
     }
     // codes: [{ label, url }] — one on the company card; the person's card + gemmis.org on a person's card
     function renderQrs(codes) {
