@@ -25,10 +25,8 @@ body.findme {
 /* ── Company card ── */
 .fm-company { text-align: center; padding-top: 2.5rem; }
 .fm-logo {
-  width: 84px; height: 84px; margin: 0 auto 1.2rem;
-  display: grid; place-items: center;
+  display: block; width: 84px; height: 84px; margin: 0 auto 1.2rem;
   border: 1.5px solid var(--gold); border-radius: 20px;
-  font-family: var(--display); font-size: 2.6rem; font-weight: 700; color: var(--gold);
   background: var(--dark);
 }
 .fm-name {

@@ -101,7 +101,7 @@
         return `
         <section class="fm-card fm-featured" id="card-${esc(id)}" aria-labelledby="fm-hero-name">
             ${isCompany
-                ? `<div class="fm-logo" aria-hidden="true">G</div>
+                ? `<img class="fm-logo" src="/findme/logo-mark.png" alt="" width="84" height="84">
                    <h1 id="fm-hero-name" class="fm-name">${esc(company.name || 'GEMMIS LIMITED')}</h1>
                    ${company.tagline ? `<p class="fm-tagline">${esc(company.tagline)}</p>` : ''}`
                 : `<p class="fm-brand">${esc(company.name || '')}</p>

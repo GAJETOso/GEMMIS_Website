@@ -38,7 +38,7 @@ jobs:
       - name: Collect public site files
         run: |
           mkdir -p _site
-          cp index.html privacy.html terms.html style.css script.js favicon.svg robots.txt sitemap.xml CNAME _site/
+          cp index.html privacy.html terms.html style.css script.js favicon-32.png favicon-192.png apple-touch-icon.png robots.txt sitemap.xml CNAME _site/
           cp -r assets findme _site/
           rm _site/findme/build.js
       - name: Upload artifact
