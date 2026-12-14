@@ -182,19 +182,30 @@
     // ── Which card is showing: /<id> or #<id> → that person, otherwise the company ──
     let current = { person: null, qr: '' };
 
-    function renderQr(url) {
-        if (typeof window.qrcode !== 'function' || !url) return;
+    function qrSvg(url) {
         const qr = window.qrcode(0, 'M');
         qr.addData(url);
         qr.make();
         const n = qr.getModuleCount(), m = 4; // 4-module quiet zone
         let path = '';
         for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (qr.isDark(r, c)) path += `M${c + m} ${r + m}h1v1h-1z`;
-        $('fm-qr').innerHTML = `<svg viewBox="0 0 ${n + 2 * m} ${n + 2 * m}" role="img" aria-label="QR code linking to ${esc(url)}" shape-rendering="crispEdges">
+        return `<svg viewBox="0 0 ${n + 2 * m} ${n + 2 * m}" role="img" aria-label="QR code linking to ${esc(url)}" shape-rendering="crispEdges">
             <rect width="100%" height="100%" fill="#F5F0E8"/><path d="${path}" fill="#07090F"/></svg>`;
-        $('fm-qr-url').textContent = bareUrl(url);
+    }
+    // codes: [{ label, url }] — one on the company card; the person's card + gemmis.org on a person's card
+    function renderQrs(codes) {
+        if (typeof window.qrcode !== 'function') return;
+        const list = codes.filter(c => c.url);
+        $('fm-qrs').classList.toggle('fm-qrs-two', list.length > 1);
+        $('fm-qrs').innerHTML = list.map(c => `
+            <figure class="fm-qr-item">
+                ${list.length > 1 ? `<figcaption class="fm-qr-label">${esc(c.label)}</figcaption>` : ''}
+                <div class="fm-qr">${qrSvg(c.url)}</div>
+                <p class="fm-qr-url">${esc(bareUrl(c.url))}</p>
+            </figure>`).join('');
     }
 
+    const companyQr = safeUrl(company.qrTarget) || safeUrl(company.website) || cardUrl('');
     function render() {
         const hashId = decodeURIComponent(location.hash.slice(1));
         const hashPerson = people.find(p => p.id === hashId);
@@ -204,13 +215,15 @@
         if (hashPerson && onCardHost) history.replaceState(null, '', '/' + encodeURIComponent(hashPerson.id));
         current = {
             person,
-            qr: person ? cardUrl(person.id) : (safeUrl(company.qrTarget) || safeUrl(company.website) || cardUrl(''))
+            qr: person ? cardUrl(person.id) : companyQr
         };
         $('fm-hero').innerHTML = person ? fullCard(person, false) : fullCard(co, true);
         document.title = person
             ? `${person.name} — ${company.name || 'GEMMIS LIMITED'}`
             : `${company.name || 'GEMMIS LIMITED'} — Contact & Directions`;
-        renderQr(current.qr);
+        renderQrs(person
+            ? [{ label: 'This card', url: current.qr }, { label: 'Our website', url: companyQr }]
+            : [{ label: company.name, url: companyQr }]);
         if (person) window.scrollTo({ top: 0, behavior: 'instant' });
     }
     if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
