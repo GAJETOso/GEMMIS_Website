@@ -188,12 +188,15 @@ body.findme {
     background: rgba(201, 168, 76, .06);
     transition: border-color .2s, background .2s;
 }
-.fm-staff:hover, .fm-staff:focus-visible { border-color: #C9A84C; background: rgba(201, 168, 76, .12); }
-.fm-staff-label { font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; color: #C9A84C; }
+.fm-staff:hover, .fm-staff:focus-visible { border-color: var(--gold); background: rgba(201, 168, 76, .12); }
+.fm-staff-label { font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); }
 .fm-staff-text { font-weight: 600; }
-.fm-staff-host { font-size: .85rem; color: var(--white-dim, rgba(245,240,232,.7)); }
+.fm-staff-host { font-size: .85rem; color: var(--white-dim); }
 
 .fm-back, .fm-full-link { margin-top: 1rem; font-size: .9rem; text-align: center; }
-.fm-back a, .fm-full-link a { color: #C9A84C; }
+.fm-back a, .fm-full-link a { color: var(--gold); }
 .fm-person h3 a { color: inherit; text-decoration: none; }
 .fm-person h3 a:hover { text-decoration: underline; }
+
+/* Light/dark switch (top right) */
+.fm-theme-toggle { position: fixed; top: max(0.9rem, env(safe-area-inset-top)); right: 0.9rem; z-index: 50; background: var(--dark-3); }
