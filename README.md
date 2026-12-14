@@ -28,7 +28,7 @@ The platform showcases 12 specialized service practices:
 - **Assets**: Custom AI-generated high-fidelity imagery
 
 ## ✉️ Contact Form
-The contact form posts to [FormSubmit](https://formsubmit.co), which forwards each enquiry to `info@gemmis.org`.
+The contact form posts to [FormSubmit](https://formsubmit.co), which forwards each enquiry to `info@gemmis.org`. It also emails the sender an automatic confirmation; edit the text in the `_autoresponse` hidden field in `index.html`.
 The **first** submission sends an activation email to that inbox: click the link in it once, or no further enquiries will be delivered.
 To use a different provider, change the form's `action` in `index.html` (and the `endpoint` line in `script.js`).
 

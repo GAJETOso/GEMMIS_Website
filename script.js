@@ -320,7 +320,7 @@
             }
             form.reset();
             fields.forEach(f => f.removeAttribute('aria-invalid'));
-            setStatus('success', `<strong>Thank you, ${escapeHtml(data.first_name)}.</strong> Your enquiry has been sent — an advisor will reply to ${escapeHtml(data.email)} shortly.`);
+            setStatus('success', `<strong>Thank you, ${escapeHtml(data.first_name)}.</strong> Your enquiry has been sent, and a confirmation email is on its way to ${escapeHtml(data.email)}. An advisor will reply shortly.`);
             statusEl.focus?.();
         } catch (err) {
             const subject = encodeURIComponent('Enquiry: ' + (data.service_area || 'General'));
