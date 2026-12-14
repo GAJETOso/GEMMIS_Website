@@ -33,6 +33,11 @@ window.FINDME = {
         // Labelled addresses; the first one is used for the Email button
         emails: [
             { label: 'General enquiries', address: 'info@gemmis.org' },
+            { label: 'Advisory', address: 'advisory@gemmis.org' },
+            { label: 'Partnerships', address: 'partnerships@gemmis.org' },
+            { label: 'Careers', address: 'careers@gemmis.org' },
+            { label: 'Media', address: 'media@gemmis.org' },
+            { label: 'Support', address: 'support@gemmis.org' },
             { label: 'Invoices and payments', address: 'accounts@gemmis.org' }
         ],
         linkedin: '',
@@ -63,7 +68,7 @@ window.FINDME = {
         city: 'Lagos',
         country: 'Nigeria',
         hours: [
-            { days: 'Opening hours', time: '8:00 am – 4:00 pm' }
+            { days: 'Monday – Friday', time: '8:00 am – 4:00 pm' }
         ],
         notes: '' // e.g. 'Visitors by appointment. Parking available on site.'
     },
