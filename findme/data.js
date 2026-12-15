@@ -1,6 +1,12 @@
 /*
- * Contact details shown on findme.gemmis.org (also served at gemmis.org/findme/).
- * Edit this file to update the page. Any field left empty ("") or list left empty ([]) is hidden.
+ * THE SINGLE SOURCE OF TRUTH for GEMMIS contact details: phone, emails, opening hours and location.
+ *
+ * It drives findme.gemmis.org (also served at gemmis.org/findme/) directly, and the main site
+ * (index.html, privacy.html, terms.html) through the <!-- data:... --> markers in those pages.
+ * After editing this file, run:   node sync-data.js
+ * It rewrites every marked spot and rebuilds findme/p. A pull-request check fails if you forget.
+ *
+ * On the findme card, any field left empty ("") or list left empty ([]) is hidden.
  *
  * Phone numbers: international format, e.g. "+234 801 234 5678".
  *
@@ -8,8 +14,8 @@
  *   https://findme.gemmis.org/<id>        opens on that person's full card; its QR code points to that link
  *                                         (old #<id> links still work and are tidied to /<id>)
  *
- * After adding, removing or renaming a person, run:   node findme/build.js
- * It writes findme/p/<id>.html, the page behind each /<id> link (with that person's link preview).
+ * node sync-data.js also writes findme/p/<id>.html, the page behind each /<id> link
+ * (with that person's link preview), so run it after adding, removing or renaming a person too.
  *
  * Every person also appears under "Our Team", in the order listed below.
  */
@@ -30,7 +36,9 @@ window.FINDME = {
         phones: [
             { number: '+234 708 869 6380', label: 'Office' }
         ],
-        // Labelled addresses; the first one is used for the Email button
+        // Labelled addresses; the first one is used for the Email button, the contact form and the
+        // site's main email links. The main site refers to the others by the part before the @
+        // (e.g. <!-- data:email-link advisory -->), so keep those names when editing.
         emails: [
             { label: 'General enquiries', address: 'info@gemmis.org' },
             { label: 'Advisory', address: 'advisory@gemmis.org' },
@@ -43,6 +51,9 @@ window.FINDME = {
         linkedin: '',
         x: '',
         instagram: '',
+        // Confirmation emailed to everyone who sends the contact form.
+        // {name}, {hours} and {email} are filled in from this file.
+        autoReply: 'Thank you for contacting {name}. We have received your enquiry and one of our advisors will be in touch with you shortly. Our office hours are {hours}. If your matter is urgent, please reply to this email or write to {email}. Kind regards, The {name} Team',
         services: [
             'Financial advisory & strategy',
             'Corporate finance',
@@ -67,9 +78,13 @@ window.FINDME = {
         region: 'Lagos, Nigeria',
         city: 'Lagos',
         country: 'Nigeria',
+        countryCode: 'NG', // two-letter code, used in the site's search-engine data
+        // Opening hours: days in full, times in 24-hour HH:MM, in the timezone below.
+        // Shown as e.g. "Monday – Friday, 8:00 am – 4:00 pm WAT".
         hours: [
-            { days: 'Monday – Friday', time: '8:00 am – 4:00 pm WAT' }
+            { days: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], opens: '08:00', closes: '16:00' }
         ],
+        timezone: { abbr: 'WAT', name: 'West Africa Time' },
         notes: '' // e.g. 'Visitors by appointment. Parking available on site.'
     },
 

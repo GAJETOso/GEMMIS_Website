@@ -1,9 +1,14 @@
-name: findme cards up to date
+name: Site data up to date
 
 on:
   pull_request:
     paths:
       - 'findme/**'
+      - 'index.html'
+      - 'privacy.html'
+      - 'terms.html'
+      - 'sync-data.js'
+      - '.github/workflows/findme-check.yml'
 
 permissions:
   contents: read
@@ -13,5 +18,5 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Check findme/p matches data.js and index.html
-        run: node findme/build.js --check
+      - name: Check every page matches findme/data.js (and findme/p matches findme/index.html)
+        run: node sync-data.js --check
