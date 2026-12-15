@@ -31,7 +31,7 @@ The platform showcases 12 specialized service practices:
 The contact form posts to [FormSubmit](https://formsubmit.co), which forwards each enquiry to `info@gemmis.org`. It also emails the sender an automatic confirmation; edit its text in `company.autoReply` in `findme/data.js`.
 
 ## 🗂️ Contact details: one source of truth
-**`findme/data.js` holds the company's phone, emails, opening hours and location.** Everything else is filled in from it:
+**`findme/data.js` holds the company's phone, emails, opening hours (with the public-holiday note) and location, plus the contact card and staff login links.** Everything else is filled in from it:
 - **findme** reads it directly in the browser.
 - **The main site** (`index.html`, `privacy.html`, `terms.html`) marks each spot that shows a contact detail with `<!-- data:... -->` … `<!-- /data -->`, including the search-engine data, the contact form's address and its auto-reply.
 

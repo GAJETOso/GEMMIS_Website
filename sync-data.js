@@ -20,9 +20,15 @@
  *   phone-link                <a href="tel:…">…</a> for the first phone
  *   hours                     Monday – Friday, 8:00 am – 4:00 pm WAT
  *   hours-words               Monday to Friday, 8:00 am to 4:00 pm WAT (West Africa Time)
+ *   hours-note                the note shown with the hours (public holidays), from location.hoursNote
  *   region / city             Lagos, Nigeria / Lagos
+ *   card-link                 <a href="https://findme.gemmis.org">findme.gemmis.org</a>
+ *   url name                  rewrites only the address in the wrapped tag's href= or content=, keeping
+ *                             its text and other attributes. name: card (https://findme.gemmis.org),
+ *                             card-home (the same with a trailing /), staff (the staff login)
  *   form-open                 the contact form's opening <form> tag (posts to the first email)
  *   autoresponse              the form's hidden auto-reply field, from company.autoReply
+ *                             ({name}, {hours}, {hoursNote} and {email} are filled in)
  *   jsonld                    the search-engine data block; only its contact fields are rewritten
  */
 'use strict';
@@ -55,6 +61,12 @@ function email(name) {
 const mailto = e => `<a href="mailto:${esc(e.address)}">${esc(e.address)}</a>`;
 const phone = () => phones[0] || fail('findme/data.js: company.phones is empty');
 const tel = n => n.replace(/[^+\d]/g, '');
+const cardHome = (company.cardBase || fail('findme/data.js: company.cardBase is empty')).replace(/\/?$/, '/');
+const URLS = {
+    card: cardHome.replace(/\/$/, ''),
+    'card-home': cardHome,
+    staff: company.staffPortal || fail('findme/data.js: company.staffPortal is empty')
+};
 const hoursText = style => fmt.hoursLine(loc, style) || fail('findme/data.js: location.hours is empty');
 
 const render = {
@@ -65,13 +77,22 @@ const render = {
     'phone-link': () => `<a href="tel:${esc(tel(phone().number))}">${esc(phone().number)}</a>`,
     'hours': () => esc(hoursText('dash')),
     'hours-words': () => esc(hoursText('words') + (loc.timezone && loc.timezone.name ? ` (${loc.timezone.name})` : '')),
+    'hours-note': () => esc(loc.hoursNote || ''),
     'region': () => esc(loc.region || ''),
+    'card-link': () => `<a href="${esc(URLS.card)}">${esc(URLS.card.replace(/^https?:\/\//, ''))}</a>`,
+    'url': (name, current) => {
+        if (!URLS[name]) fail(`unknown url "${name}" (use: ${Object.keys(URLS).join(', ')})`);
+        if (!/\b(href|content)="[^"]*"/.test(current)) fail(`the "url ${name}" marker must wrap a tag with href="..." or content="..."`);
+        return current.replace(/\b(href|content)="[^"]*"/, (m, attr) => `${attr}="${esc(URLS[name])}"`);
+    },
     'city': () => esc(loc.city || ''),
     'form-open': () => `<form id="mainForm" action="https://formsubmit.co/${esc(email().address)}" method="POST" novalidate>`,
     'autoresponse': () => {
         const text = (company.autoReply || fail('findme/data.js: company.autoReply is empty'))
             .replace(/\{name\}/g, company.name || '')
             .replace(/\{hours\}/g, hoursText('words'))
+            .replace(/\{hoursNote\}/g, loc.hoursNote || '')
+            .replace(/ {2,}/g, ' ')
             .replace(/\{email\}/g, email().address);
         return `<input type="hidden" name="_autoresponse" value="${esc(text)}">`;
     },

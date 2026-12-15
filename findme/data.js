@@ -1,5 +1,6 @@
 /*
- * THE SINGLE SOURCE OF TRUTH for GEMMIS contact details: phone, emails, opening hours and location.
+ * THE SINGLE SOURCE OF TRUTH for GEMMIS contact details: phone, emails, opening hours, location,
+ * and the contact card (cardBase) and staff login (staffPortal) links.
  *
  * It drives findme.gemmis.org (also served at gemmis.org/findme/) directly, and the main site
  * (index.html, privacy.html, terms.html) through the <!-- data:... --> markers in those pages.
@@ -26,11 +27,12 @@ window.FINDME = {
         tagline: 'Financial & Business Advisory',
         registration: 'RC 1923117',
         website: 'https://gemmis.org',
-        // Address that personal card links are built on: <cardBase><id>
+        // Address that personal card links are built on: <cardBase><id>.
+        // Also the site's "Contact card" links and this card's own address.
         cardBase: 'https://findme.gemmis.org/',
         // Where the QR code on the company card points
         qrTarget: 'https://gemmis.org',
-        // Staff login link shown on the company card and on each person's card
+        // Staff login link shown on the company card, each person's card and the site's footers
         staffPortal: 'https://internal.gemmis.org',
         // Each number offers Call, Text and WhatsApp unless you add  whatsapp: false  or  text: false
         phones: [
@@ -52,8 +54,8 @@ window.FINDME = {
         x: '',
         instagram: '',
         // Confirmation emailed to everyone who sends the contact form.
-        // {name}, {hours} and {email} are filled in from this file.
-        autoReply: 'Thank you for contacting {name}. We have received your enquiry and one of our advisors will be in touch with you shortly. Our office hours are {hours}. If your matter is urgent, please reply to this email or write to {email}. Kind regards, The {name} Team',
+        // {name}, {hours}, {hoursNote} and {email} are filled in from this file.
+        autoReply: 'Thank you for contacting {name}. We have received your enquiry and one of our advisors will be in touch with you shortly. Our office hours are {hours}. {hoursNote} If your matter is urgent, please reply to this email or write to {email}. Kind regards, The {name} Team',
         services: [
             'Financial advisory & strategy',
             'Corporate finance',
@@ -85,6 +87,8 @@ window.FINDME = {
             { days: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], opens: '08:00', closes: '16:00' }
         ],
         timezone: { abbr: 'WAT', name: 'West Africa Time' },
+        // Shown with the hours everywhere (site, contact card, form auto-reply). Leave '' to hide.
+        hoursNote: 'On Nigerian public holidays, we may be closed or work adjusted hours.',
         notes: '' // e.g. 'Visitors by appointment. Parking available on site.'
     },
 
