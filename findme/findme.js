@@ -153,11 +153,15 @@
         addrEl.textContent = loc.region || '';
     }
     if (Array.isArray(loc.hours) && loc.hours.length) {
-        $('fm-hours').innerHTML = loc.hours.map(h => `<dt>${esc(h.days || '')}</dt><dd>${esc(h.time || '')}</dd>`).join('');
+        $('fm-hours').innerHTML = loc.hours.map(h => {
+            const t = window.FINDME_FORMAT.hoursParts(h, loc.timezone);
+            return `<dt>${esc(t.days)}</dt><dd>${esc(t.time)}</dd>`;
+        }).join('');
         $('fm-hours').hidden = false;
     }
-    if (loc.notes) {
-        $('fm-notes').textContent = loc.notes;
+    const notes = [loc.hoursNote, loc.notes].filter(Boolean).join(' ');
+    if (notes) {
+        $('fm-notes').textContent = notes;
         $('fm-notes').hidden = false;
     }
 
