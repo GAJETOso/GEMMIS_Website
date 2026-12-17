@@ -188,6 +188,7 @@ body.findme {
     background: rgba(201, 168, 76, .06);
     transition: border-color .2s, background .2s;
 }
+.fm-staff + .fm-staff { margin-top: .6rem; }
 .fm-staff:hover, .fm-staff:focus-visible { border-color: var(--gold); background: rgba(201, 168, 76, .12); }
 .fm-staff-label { font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); }
 .fm-staff-text { font-weight: 600; }
