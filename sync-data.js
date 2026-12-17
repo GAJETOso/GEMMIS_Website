@@ -111,6 +111,12 @@ const render = {
             '@type': 'OpeningHoursSpecification', dayOfWeek: h.days, opens: h.opens, closes: h.closes
         }));
         ld.address = { '@type': 'PostalAddress', addressLocality: loc.city, addressCountry: loc.countryCode };
+        // Company registration (CAC RC number) and official profiles help search engines confirm the business
+        const rc = /^RC\s*(\d+)$/i.exec(company.registration || '');
+        if (rc) ld.identifier = { '@type': 'PropertyValue', propertyID: 'CAC RC Number', value: rc[1] };
+        else delete ld.identifier;
+        const profiles = [company.linkedin, company.x, company.instagram].filter(u => /^https:\/\//.test(u || ''));
+        if (profiles.length) ld.sameAs = profiles; else delete ld.sameAs;
         const body = pretty(ld).split('\n').map(l => indent + l).join('\n');
         return `\n${indent}<script type="application/ld+json">\n${body}\n${indent}</script>\n${indent}`;
     }

@@ -53,6 +53,8 @@ window.FINDME = {
             { label: 'Support', address: 'support@gemmis.org' },
             { label: 'Invoices and payments', address: 'accounts@gemmis.org' }
         ],
+        // Official profiles (full https:// links). Shown on the card and listed in the site's search-engine
+        // data, which helps Google confirm the business. Add the LinkedIn company page once it exists.
         linkedin: '',
         x: '',
         instagram: '',
