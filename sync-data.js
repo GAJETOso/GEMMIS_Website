@@ -23,9 +23,11 @@
  *   hours-note                the note shown with the hours (public holidays), from location.hoursNote
  *   region / city             Lagos, Nigeria / Lagos
  *   card-link                 <a href="https://findme.gemmis.org">findme.gemmis.org</a>
+ *   client-link               <a href="https://portal.gemmis.org">portal.gemmis.org</a>
  *   url name                  rewrites only the address in the wrapped tag's href= or content=, keeping
  *                             its text and other attributes. name: card (https://findme.gemmis.org),
- *                             card-home (the same with a trailing /), staff (the staff login)
+ *                             card-home (the same with a trailing /), client (the client portal),
+ *                             staff (the staff login)
  *   form-open                 the contact form's opening <form> tag (posts to the first email)
  *   autoresponse              the form's hidden auto-reply field, from company.autoReply
  *                             ({name}, {hours}, {hoursNote} and {email} are filled in)
@@ -65,6 +67,7 @@ const cardHome = (company.cardBase || fail('findme/data.js: company.cardBase is 
 const URLS = {
     card: cardHome.replace(/\/$/, ''),
     'card-home': cardHome,
+    client: company.clientPortal || fail('findme/data.js: company.clientPortal is empty'),
     staff: company.staffPortal || fail('findme/data.js: company.staffPortal is empty')
 };
 const hoursText = style => fmt.hoursLine(loc, style) || fail('findme/data.js: location.hours is empty');
@@ -85,6 +88,7 @@ const render = {
         if (!/\b(href|content)="[^"]*"/.test(current)) fail(`the "url ${name}" marker must wrap a tag with href="..." or content="..."`);
         return current.replace(/\b(href|content)="[^"]*"/, (m, attr) => `${attr}="${esc(URLS[name])}"`);
     },
+    'client-link': () => `<a href="${esc(URLS.client)}">${esc(URLS.client.replace(/^https?:\/\//, ''))}</a>`,
     'city': () => esc(loc.city || ''),
     'form-open': () => `<form id="mainForm" action="https://formsubmit.co/${esc(email().address)}" method="POST" novalidate>`,
     'autoresponse': () => {

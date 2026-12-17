@@ -113,14 +113,21 @@
             <h2 class="fm-subtitle">Contact</h2>
             <dl class="fm-contact-list">${phoneRows}${emailRows}${webRow}${officeRow}${regRow}</dl>
             ${saveRow(id, isCompany ? '' : p.name)}
-            ${safeUrl(company.staffPortal) ? `
-            <a class="fm-staff" href="${esc(company.staffPortal)}" rel="noopener">
-                <span class="fm-staff-label">GEMMIS staff</span>
-                <span class="fm-staff-text">Log in to find other staff details</span>
-                <span class="fm-staff-host">${esc(bareUrl(company.staffPortal))} →</span>
-            </a>` : ''}
+            ${portalLink(company.clientPortal, 'Clients', 'Log in to the client portal')}
+            ${portalLink(company.staffPortal, 'GEMMIS staff', 'Log in to find other staff details')}
             ${isCompany ? '' : `<p class="fm-back"><a href="${esc(companyHref)}">← ${esc(company.shortName || company.name)} company card</a></p>`}
         </section>`;
+    }
+
+    // Login link box (client portal, staff portal)
+    function portalLink(url, label, text) {
+        if (!safeUrl(url)) return '';
+        return `
+            <a class="fm-staff" href="${esc(url)}" rel="noopener">
+                <span class="fm-staff-label">${esc(label)}</span>
+                <span class="fm-staff-text">${esc(text)}</span>
+                <span class="fm-staff-host">${esc(bareUrl(url))} →</span>
+            </a>`;
     }
 
     // Company socials (shown under the hero card)

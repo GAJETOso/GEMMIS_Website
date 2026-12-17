@@ -1,6 +1,6 @@
 /*
  * THE SINGLE SOURCE OF TRUTH for GEMMIS contact details: phone, emails, opening hours, location,
- * and the contact card (cardBase) and staff login (staffPortal) links.
+ * and the contact card (cardBase), client portal (clientPortal) and staff login (staffPortal) links.
  *
  * It drives findme.gemmis.org (also served at gemmis.org/findme/) directly, and the main site
  * (index.html, privacy.html, terms.html) through the <!-- data:... --> markers in those pages.
@@ -32,6 +32,9 @@ window.FINDME = {
         cardBase: 'https://findme.gemmis.org/',
         // Where the QR code on the company card points
         qrTarget: 'https://gemmis.org',
+        // Client portal login link shown on the company card, each person's card and the site's
+        // contact section and footers
+        clientPortal: 'https://portal.gemmis.org',
         // Staff login link shown on the company card, each person's card and the site's footers
         staffPortal: 'https://internal.gemmis.org',
         // Each number offers Call, Text and WhatsApp unless you add  whatsapp: false  or  text: false
