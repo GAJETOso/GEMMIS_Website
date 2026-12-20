@@ -77,9 +77,8 @@
     </script>
 
     <link rel="preload" as="image" href="assets/img/hero.webp" type="image/webp" fetchpriority="high">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="preload" href="assets/fonts/dmsans-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="assets/fonts/cormorant-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="style.css">
     <script>document.documentElement.classList.add('js');</script>
     <script>(function(){var m=document.cookie.match(/(?:^|; )theme=(light|dark)(?:;|$)/);if(m)document.documentElement.dataset.theme=m[1];})();</script>
@@ -89,7 +88,7 @@
 
     <header>
         <nav id="nav" aria-label="Primary">
-            <a href="#hero" class="nav-logo"><img src="assets/img/logo-mark.png" alt="" width="30" height="30">GEMMIS <span>LIMITED</span></a>
+            <a href="#hero" class="nav-logo"><img src="assets/img/logo-mark.webp" alt="" width="30" height="30">GEMMIS <span>LIMITED</span></a>
             <ul class="nav-links">
                 <li><a href="#about">About</a></li>
                 <li><a href="#statements">Vision &amp; Strategy</a></li>
@@ -560,7 +559,7 @@
     <footer>
         <div class="footer-top">
             <div>
-                <a href="#hero" class="nav-logo"><img src="assets/img/logo-mark.png" alt="" width="30" height="30">GEMMIS <span>LIMITED</span></a>
+                <a href="#hero" class="nav-logo"><img src="assets/img/logo-mark.webp" alt="" width="30" height="30" loading="lazy" decoding="async">GEMMIS <span>LIMITED</span></a>
                 <p class="footer-blurb">Financial &amp; business advisory for organizations across Nigeria, Africa and beyond. Part of the KOMVIA Group.</p>
             </div>
             <nav class="footer-links" aria-label="Footer">
@@ -595,6 +594,16 @@
 
     <script src="theme.js" defer></script>
     <script src="script.js" defer></script>
-    <script src="https://komvia-ai-os.vercel.app/js/embed.js" data-project="gemmis" defer></script>
+    <!-- KOMVIA embed: third-party, so it loads after the page has finished loading and the browser is idle -->
+    <script>
+    window.addEventListener('load', function () {
+        (window.requestIdleCallback || function (cb) { setTimeout(cb, 1); })(function () {
+            var s = document.createElement('script');
+            s.src = 'https://komvia-ai-os.vercel.app/js/embed.js';
+            s.dataset.project = 'gemmis';
+            document.body.appendChild(s);
+        }, { timeout: 3000 });
+    });
+    </script>
 </body>
 </html>
