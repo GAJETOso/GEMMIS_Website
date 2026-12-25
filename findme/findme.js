@@ -101,7 +101,7 @@
         return `
         <section class="fm-card fm-featured" id="card-${esc(id)}" aria-labelledby="fm-hero-name">
             ${isCompany
-                ? `<img class="fm-logo" src="/findme/logo-mark.png" alt="" width="84" height="84">
+                ? `<img class="fm-logo" src="/findme/logo-mark.webp" alt="" width="84" height="84">
                    <h1 id="fm-hero-name" class="fm-name">${esc(company.name || 'GEMMIS LIMITED')}</h1>
                    ${company.tagline ? `<p class="fm-tagline">${esc(company.tagline)}</p>` : ''}`
                 : `<p class="fm-brand">${esc(company.name || '')}</p>
@@ -195,7 +195,7 @@
 
     // QR with the GEMMIS mark in the middle. Level H (30% error correction) keeps it scannable;
     // the mark covers about 5% of the code.
-    const QR_LOGO = '/findme/logo-mark.png';
+    const QR_LOGO = '/findme/logo-mark.webp';
     function qrSvg(url) {
         const qr = window.qrcode(0, 'H');
         qr.addData(url);

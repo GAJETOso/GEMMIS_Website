@@ -18,9 +18,8 @@
     <!-- data:url card-home --><meta property="og:url" content="https://findme.gemmis.org/"><!-- /data -->
     <meta property="og:image" content="https://gemmis.org/assets/img/og-image.jpg">
     <meta name="twitter:card" content="summary_large_image">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="preload" href="/assets/fonts/dmsans-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/assets/fonts/cormorant-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/style.css">
     <link rel="stylesheet" href="/findme/findme.css">
     <script>(function(){var m=document.cookie.match(/(?:^|; )theme=(light|dark)(?:;|$)/);if(m)document.documentElement.dataset.theme=m[1];})();</script>
@@ -31,7 +30,16 @@
 
     <main id="main" class="fm-wrap">
         <!-- Company card, or a person's card at /<id>; built from data.js -->
-        <div id="fm-hero"></div>
+        <div id="fm-hero">
+            <!-- Skeleton shown until findme.js fills in the card -->
+            <div class="fm-card fm-featured fm-skeleton" aria-busy="true" aria-label="Loading contact card">
+                <span class="fm-sk fm-sk-logo"></span>
+                <span class="fm-sk fm-sk-title"></span>
+                <span class="fm-sk fm-sk-line"></span>
+                <span class="fm-sk fm-sk-line fm-sk-short"></span>
+                <span class="fm-sk fm-sk-btn"></span>
+            </div>
+        </div>
         <div class="fm-socials" id="fm-socials" hidden></div>
 
         <!-- What we do -->
@@ -65,7 +73,7 @@
         </section>
 
         <footer class="fm-footer">
-            <a href="https://gemmis.org" class="nav-logo"><img src="/assets/img/logo-mark.png" alt="" width="30" height="30">GEMMIS <span>LIMITED</span></a>
+            <a href="https://gemmis.org" class="nav-logo"><img src="/assets/img/logo-mark.webp" alt="" width="30" height="30" loading="lazy" decoding="async">GEMMIS <span>LIMITED</span></a>
             <p id="fm-legal">GEMMIS Limited · <!-- data:region -->Lagos, Nigeria<!-- /data --></p>
             <p>Part of the KOMVIA Group · <a href="https://gemmis.org/privacy.html">Privacy</a></p>
         </footer>
@@ -73,10 +81,10 @@
 
     <div class="fm-toast" id="fm-toast" role="status" aria-live="polite"></div>
 
-    <script src="/findme/vendor/qrcode.js"></script>
-    <script src="/findme/data.js"></script>
-    <script src="/findme/format.js"></script>
-    <script src="/findme/findme.js"></script>
-    <script src="/theme.js"></script>
+    <script src="/findme/vendor/qrcode.js" defer></script>
+    <script src="/findme/data.js" defer></script>
+    <script src="/findme/format.js" defer></script>
+    <script src="/findme/findme.js" defer></script>
+    <script src="/theme.js" defer></script>
 </body>
 </html>

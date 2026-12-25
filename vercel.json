@@ -1,6 +1,21 @@
 {
   "routes": [
     {
+      "src": "/assets/fonts/(.*)",
+      "headers": { "cache-control": "public, max-age=31536000, immutable" },
+      "continue": true
+    },
+    {
+      "src": "/(assets/img|findme/vendor)/(.*)",
+      "headers": { "cache-control": "public, max-age=2592000" },
+      "continue": true
+    },
+    {
+      "src": "/findme/logo-mark\\.(webp|png)",
+      "headers": { "cache-control": "public, max-age=2592000" },
+      "continue": true
+    },
+    {
       "src": "/",
       "has": [{ "type": "host", "value": "findme.gemmis.org" }],
       "dest": "/findme/index.html"
